@@ -1,0 +1,50 @@
+# Dual Title — 偏好设置本地化 (简体中文)
+dualtitle-pref-section-basic = 通用
+dualtitle-pref-section-subtitle = 副标题
+dualtitle-pref-section-rowheight = 条目行高
+dualtitle-pref-enable-dual-title =
+    .label = 启用双行标题显示
+dualtitle-pref-display-mode = 标题内容：
+dualtitle-pref-display-mode-original =
+    .label = 仅原标题
+dualtitle-pref-display-mode-translated =
+    .label = 仅翻译标题
+dualtitle-pref-display-mode-original-translated =
+    .label = 原标题 ＋ 翻译标题
+dualtitle-pref-display-mode-original-remark =
+    .label = 原标题 ＋ 简记
+dualtitle-pref-title-order = 标题顺序：
+dualtitle-pref-title-order-original-first =
+    .label = 原标题在上，副标题在下
+dualtitle-pref-title-order-subtitle-first =
+    .label = 副标题在上，原标题在下
+dualtitle-pref-auto-translate =
+    .label = 新条目自动翻译
+dualtitle-pref-font-size = 副标题字号：
+dualtitle-pref-font-size-unit = px
+dualtitle-pref-font-color-light = 副标题颜色（亮）：
+dualtitle-pref-font-color-dark = 副标题颜色（暗）：
+dualtitle-pref-font-color-reset = 恢复默认
+dualtitle-pref-color-theme-hint = 亮暗标题颜色跟随Zotero亮暗主题切换
+dualtitle-pref-subtitle-font-weight = 副标题字重：
+dualtitle-pref-subtitle-font-weight-normal =
+    .label = 常规
+dualtitle-pref-subtitle-font-weight-bold =
+    .label = 加粗
+dualtitle-pref-gap = 标题间距：
+dualtitle-pref-gap-unit = px
+dualtitle-pref-row-height = 最小行高：
+dualtitle-pref-row-height-unit = 倍
+dualtitle-pref-child-row-height = 下属条目行高：
+dualtitle-pref-child-row-height-follow =
+    .label = 跟随主条目改变
+dualtitle-pref-child-row-height-keep =
+    .label = 保持不变
+
+dualtitle-pref-help = UI enhancement v{ $version }
+
+dualtitle-pref-enable-manual-sorting =
+    .label = 启用手动排序（分类和条目）
+
+dualtitle-pref-maxtitlelines = 原标题最多行数
+dualtitle-pref-maxsubtitlelines = 副标题最多行数

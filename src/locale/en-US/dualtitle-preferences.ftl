@@ -1,0 +1,50 @@
+# Dual Title — preferences localization (English)
+dualtitle-pref-section-basic = General
+dualtitle-pref-section-subtitle = Subtitle
+dualtitle-pref-section-rowheight = Row Height
+dualtitle-pref-enable-dual-title =
+    .label = Enable dual title display
+dualtitle-pref-display-mode = Title content:
+dualtitle-pref-display-mode-original =
+    .label = Original only
+dualtitle-pref-display-mode-translated =
+    .label = Translated only
+dualtitle-pref-display-mode-original-translated =
+    .label = Original + Translated
+dualtitle-pref-display-mode-original-remark =
+    .label = Original + Remark
+dualtitle-pref-title-order = Title order:
+dualtitle-pref-title-order-original-first =
+    .label = Original on top, subtitle below
+dualtitle-pref-title-order-subtitle-first =
+    .label = Subtitle on top, original below
+dualtitle-pref-auto-translate =
+    .label = Auto-translate new items
+dualtitle-pref-font-size = Subtitle font size:
+dualtitle-pref-font-size-unit = px
+dualtitle-pref-font-color-light = Subtitle color (Light):
+dualtitle-pref-font-color-dark = Subtitle color (Dark):
+dualtitle-pref-font-color-reset = Reset
+dualtitle-pref-color-theme-hint = Light/Dark subtitle colors follow Zotero's theme
+dualtitle-pref-subtitle-font-weight = Subtitle font weight:
+dualtitle-pref-subtitle-font-weight-normal =
+    .label = Regular
+dualtitle-pref-subtitle-font-weight-bold =
+    .label = Bold
+dualtitle-pref-gap = Title gap:
+dualtitle-pref-gap-unit = px
+dualtitle-pref-row-height = Min. row height:
+dualtitle-pref-row-height-unit = x
+dualtitle-pref-child-row-height = Child row height:
+dualtitle-pref-child-row-height-follow =
+    .label = Follow main row
+dualtitle-pref-child-row-height-keep =
+    .label = Keep unchanged
+
+dualtitle-pref-help = UI enhancement v{ $version }
+
+dualtitle-pref-enable-manual-sorting =
+    .label = Enable manual sorting for collections and items
+
+dualtitle-pref-maxtitlelines = Max title lines
+dualtitle-pref-maxsubtitlelines = Max subtitle lines

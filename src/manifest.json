@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "UI enhancement",
+  "version": "1.1.0",
+  "description": "Dual titles and optional manual ordering of collections and items for Zotero",
+  "author": "SHANGKAIJIE, XiaoDuComrade and UI enhancement contributors",
+  "icons": {
+    "16": "content/icons/icon-16.png",
+    "32": "content/icons/icon.png",
+    "48": "content/icons/icon.png"
+  },
+  "applications": {
+    "zotero": {
+      "id": "ui-enhancement@local.zotero",
+      "update_url": "https://ui-enhancement.invalid/updates.json",
+      "strict_min_version": "9.0",
+      "strict_max_version": "10.0.*"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+UI enhancement 1.1.0 — local modified build, 2026-12-19
+Based on Dual Title 0.1.8 by SHANGKAIJIE (AGPL-3.0-or-later per package.json)
+https://github.com/SHANGKAIJIE/zotero-dual-title
+and Manual Sort 0.3.0 by XiaoDuComrade (MIT, see LICENSE-Manual-Sort.txt)
+https://github.com/XiaoDuComrade/zotero-manual-sort
+Changes include combined bootstrap, preferences, display order after item edits,
+native attachment drop handling, drag indicators and lifecycle cleanup.
+Source JavaScript is included in this archive.
+https://www.gnu.org/licenses/agpl-3.0.html

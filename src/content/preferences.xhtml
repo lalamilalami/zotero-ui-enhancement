@@ -1,0 +1,227 @@
+<linkset>
+  <html:link rel="localization" href="dualtitle-preferences.ftl" />
+</linkset>
+<html:style>
+  /* 偏好面板样式（标题字体与分组间距参考 zotero-pdf-translate） */
+  /* 一致的标签列宽度（120px 容纳「副标题颜色（亮）：」等长标签，禁止折行） */
+  .pref-label {
+    width: 120px;
+    min-width: 120px;
+    text-align: right;
+    margin-right: 6px;
+    white-space: nowrap;
+  }
+  /* 数字输入框文字居中（Bug #9） */
+  html|input[type="number"] {
+    text-align: center;
+  }
+  /* 颜色 Hex 输入框文字居中 */
+  html|input[type="text"][id$="translationColorHex"] {
+    text-align: center;
+    font-family: monospace;
+  }
+  /* 注释行（灰色小字，与控件左对齐） */
+  .pref-hint {
+    color: GrayText;
+    font-size: 12px;
+    margin: 4px 0 0 126px;
+  }
+</html:style>
+<vbox
+  onload="Zotero.UIEnhancementTitle.hooks.onPrefsEvent('load', { window });"
+>
+
+  <!-- ============ 通用 ============ -->
+  <groupbox>
+    <label><html:h2 data-l10n-id="dualtitle-pref-section-basic"></html:h2></label>
+
+    <checkbox id="zotero-prefpane-dualtitle-enableManualSorting"
+      preference="extensions.zotero.dualtitle.enableManualSorting"
+      data-l10n-id="dualtitle-pref-enable-manual-sorting" />
+
+    <!-- 启用双行标题显示 -->
+    <checkbox
+      id="zotero-prefpane-dualtitle-enableDualTitle"
+      preference="extensions.zotero.dualtitle.enableDualTitle"
+      data-l10n-id="dualtitle-pref-enable-dual-title"
+    />
+
+    <!-- 标题内容（使用 menulist，4 选项） -->
+    <hbox align="center">
+      <label class="pref-label" data-l10n-id="dualtitle-pref-display-mode" />
+      <menulist
+        id="zotero-prefpane-dualtitle-displayMode"
+        style="min-width: 200px"
+      >
+        <menupopup>
+          <menuitem value="original" data-l10n-id="dualtitle-pref-display-mode-original" />
+          <menuitem value="translated" data-l10n-id="dualtitle-pref-display-mode-translated" />
+          <menuitem value="original-translated" data-l10n-id="dualtitle-pref-display-mode-original-translated" />
+          <menuitem value="original-remark" data-l10n-id="dualtitle-pref-display-mode-original-remark" />
+        </menupopup>
+      </menulist>
+    </hbox>
+
+    <!-- 标题顺序 -->
+    <hbox align="center">
+      <label class="pref-label" data-l10n-id="dualtitle-pref-title-order" />
+      <menulist
+        id="zotero-prefpane-dualtitle-titleOrder"
+        style="min-width: 200px"
+      >
+        <menupopup>
+          <menuitem value="original-first" data-l10n-id="dualtitle-pref-title-order-original-first" />
+          <menuitem value="subtitle-first" data-l10n-id="dualtitle-pref-title-order-subtitle-first" />
+        </menupopup>
+      </menulist>
+    </hbox>
+
+    <!-- 标题间距（px） -->
+    <hbox align="center">
+      <label class="pref-label" data-l10n-id="dualtitle-pref-gap" />
+      <html:input
+        type="number"
+        min="0"
+        max="40"
+        step="1"
+        id="zotero-prefpane-dualtitle-translationGap"
+        style="width: 80px"
+      />
+      <label data-l10n-id="dualtitle-pref-gap-unit" style="margin-left: 4px" />
+    </hbox>
+
+    <!-- 新条目自动翻译 -->
+    <checkbox
+      id="zotero-prefpane-dualtitle-autoTranslate"
+      preference="extensions.zotero.dualtitle.autoTranslate"
+      data-l10n-id="dualtitle-pref-auto-translate"
+    />
+  </groupbox>
+
+  <!-- ============ 副标题 ============ -->
+  <groupbox>
+    <label><html:h2 data-l10n-id="dualtitle-pref-section-subtitle"></html:h2></label>
+
+    <!-- 副标题字号（px） -->
+    <hbox align="center">
+      <label class="pref-label" data-l10n-id="dualtitle-pref-font-size" />
+      <html:input
+        type="number"
+        min="6"
+        max="32"
+        step="1"
+        id="zotero-prefpane-dualtitle-translationFontSize"
+        style="width: 80px"
+      />
+      <label data-l10n-id="dualtitle-pref-font-size-unit" style="margin-left: 4px" />
+    </hbox>
+
+    <!-- 副标题字重 -->
+    <hbox align="center">
+      <label class="pref-label" data-l10n-id="dualtitle-pref-subtitle-font-weight" />
+      <menulist
+        id="zotero-prefpane-dualtitle-subtitleFontWeight"
+        style="min-width: 200px"
+      >
+        <menupopup>
+          <menuitem value="normal" data-l10n-id="dualtitle-pref-subtitle-font-weight-normal" />
+          <menuitem value="bold" data-l10n-id="dualtitle-pref-subtitle-font-weight-bold" />
+        </menupopup>
+      </menulist>
+    </hbox>
+
+    <!-- 副标题颜色（亮）：颜色框 + Hex 输入框 + 恢复默认按钮 -->
+    <hbox align="center">
+      <label class="pref-label" data-l10n-id="dualtitle-pref-font-color-light" />
+      <html:input
+        type="color"
+        id="zotero-prefpane-dualtitle-translationColor"
+        style="width: 40px; height: 24px; padding: 0; border: none; cursor: pointer;"
+      />
+      <html:input
+        type="text"
+        id="zotero-prefpane-dualtitle-translationColorHex"
+        placeholder="#6b6b6b"
+        style="width: 90px; margin-left: 6px;"
+      />
+      <button
+        id="zotero-prefpane-dualtitle-translationColorReset"
+        data-l10n-id="dualtitle-pref-font-color-reset"
+        style="margin-left: 8px;"
+      />
+    </hbox>
+
+    <!-- 副标题颜色（暗）：颜色框 + Hex 输入框 + 恢复默认按钮 -->
+    <hbox align="center">
+      <label class="pref-label" data-l10n-id="dualtitle-pref-font-color-dark" />
+      <html:input
+        type="color"
+        id="zotero-prefpane-dualtitle-translationColorDark"
+        style="width: 40px; height: 24px; padding: 0; border: none; cursor: pointer;"
+      />
+      <html:input
+        type="text"
+        id="zotero-prefpane-dualtitle-translationColorDarkHex"
+        placeholder="#b9b9b9"
+        style="width: 90px; margin-left: 6px;"
+      />
+      <button
+        id="zotero-prefpane-dualtitle-translationColorDarkReset"
+        data-l10n-id="dualtitle-pref-font-color-reset"
+        style="margin-left: 8px;"
+      />
+    </hbox>
+
+    <!-- 注释：亮暗颜色跟随 Zotero 主题切换 -->
+    <description class="pref-hint" data-l10n-id="dualtitle-pref-color-theme-hint" />
+  </groupbox>
+
+  <!-- ============ 条目行高 ============ -->
+  <groupbox>
+    <label><html:h2 data-l10n-id="dualtitle-pref-section-rowheight"></html:h2></label>
+
+    <hbox align="center">
+      <label class="pref-label" data-l10n-id="dualtitle-pref-maxtitlelines" />
+      <html:input type="number" min="1" max="10" step="1" id="zotero-prefpane-dualtitle-maxTitleLines" style="width: 80px"/>
+    </hbox>
+    <hbox align="center">
+      <label class="pref-label" data-l10n-id="dualtitle-pref-maxsubtitlelines" />
+      <html:input type="number" min="1" max="10" step="1" id="zotero-prefpane-dualtitle-maxSubtitleLines" style="width: 80px"/>
+    </hbox>
+
+    <hbox align="center">
+      <label class="pref-label" data-l10n-id="dualtitle-pref-row-height" />
+      <html:input
+        type="number"
+        min="0.5"
+        max="5"
+        step="0.1"
+        id="zotero-prefpane-dualtitle-rowHeightMultiplier"
+        style="width: 80px"
+      />
+      <label data-l10n-id="dualtitle-pref-row-height-unit" style="margin-left: 4px" />
+    </hbox>
+
+    <!-- 下属条目行高 -->
+    <hbox align="center">
+      <label class="pref-label" data-l10n-id="dualtitle-pref-child-row-height" />
+      <menulist
+        id="zotero-prefpane-dualtitle-childRowHeightMode"
+        style="min-width: 200px"
+      >
+        <menupopup>
+          <menuitem value="follow" data-l10n-id="dualtitle-pref-child-row-height-follow" />
+          <menuitem value="keep" data-l10n-id="dualtitle-pref-child-row-height-keep" />
+        </menupopup>
+      </menulist>
+    </hbox>
+  </groupbox>
+
+  <!-- ============ 其他 ============ -->
+  <groupbox>
+    <html:label
+      data-l10n-id="dualtitle-pref-help"
+      data-l10n-args='{"time": "2026-12-19","name": "UI enhancement","version":"1.1.0"}'
+    ></html:label>
+  </groupbox>
+</vbox>
