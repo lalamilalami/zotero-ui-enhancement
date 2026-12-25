@@ -5,6 +5,7 @@ var sortKey = "extensions.zotero.dualtitle.enableManualSorting";
 
 function syncSorting() {
   const controller = sorting.controller;
+  const auto = Zotero.UIE.get("sort") !== "off";
   if (Zotero.Prefs.get(sortKey, true)) {
     controller.start();
   } else if (controller.started) {
@@ -14,12 +15,23 @@ function syncSorting() {
     for (const {tree, manualActive} of views) {
       if (manualActive) Promise.resolve(tree.sort()).catch(e => Zotero.logError(e));
     }
-    for (const {tree} of collections) {
+    if (!auto) for (const {tree} of collections) {
       restoreCollections(tree).catch(e => Zotero.logError(e));
     }
   }
+  const sorter=controller.collectionTreeSorter;
+  if (auto) sorter.start();
+  else if (!controller.started) sorter.stop();
 }
-
+function changeCollectionSort(){
+  syncSorting();
+  for(const win of Zotero.getMainWindows()){
+    const tree=win.ZoteroPane?.collectionsView;
+    if(!tree)continue;
+    if(Zotero.UIE.get("sort")==="off")restoreCollections(tree).catch(e=>Zotero.logError(e));
+    else Zotero.UIE.resort(tree);
+  }
+}
 async function restoreCollections(tree) {
   const selected = tree.getSelectedRows?.() ?? [];
   if (selected.length > 1 || !tree.reload || !tree.selection) return;
@@ -97,6 +109,14 @@ async function startup({ id, version, resourceURI, rootURI }, reason) {
     Zotero.log("[DualTitle] prefs.js load failed: " + e);
   }
 
+  const csvURL = "chrome://dualtitle/content/journals.csv";
+  const journalCSV = Zotero.File.getResourceAsync
+    ? await Zotero.File.getResourceAsync(csvURL)
+    : Zotero.File.getContentsFromURL(csvURL);
+  for (const name of ["features", "journal-model", "journal", "migration", "panel", "board-model", "reader-cover", "group-covers", "board"]) {
+    const scope = name === "journal" ? { Zotero, journalCSV } : { Zotero };
+    Services.scriptloader.loadSubScript(rootURI + "content/scripts/" + name + ".js", scope);
+  }
   const ctx = {
     rootURI,
   };
@@ -112,17 +132,20 @@ async function startup({ id, version, resourceURI, rootURI }, reason) {
   Services.scriptloader.loadSubScript(rootURI + "content/scripts/manualsort.js", sortCtx);
   sorting = sortCtx.addon;
   for (const win of Zotero.getMainWindows()) sorting.controller.watchWindow(win);
+  Zotero.UIE.start(changeCollectionSort);
   sortObserver = Zotero.Prefs.registerObserver(sortKey, syncSorting, true);
   syncSorting();
 }
 
 async function onMainWindowLoad({ window }, reason) {
+  Zotero.UIE?.attach(window);
   sorting?.controller.watchWindow(window);
   if (sorting?.controller.started) sorting.controller.registerWindow(window);
   Zotero.UIEnhancementTitle?.hooks.onMainWindowLoad(window);
 }
 
 async function onMainWindowUnload({ window }, reason) {
+  Zotero.UIE?.detach(window);
   sorting?.controller.unregisterWindow(window);
   sorting?.controller.unwatchWindow(window);
   Zotero.UIEnhancementTitle?.hooks.onMainWindowUnload(window);
@@ -139,6 +162,7 @@ function shutdown({ id, version, resourceURI, rootURI }, reason) {
     ).wrappedJSObject;
   }
   if (sortObserver != null) Zotero.Prefs.unregisterObserver(sortObserver);
+  Zotero.UIE?.stop();
   sorting?.hooks.onShutdown();
   if (sorting) {
     const c = sorting.controller;
@@ -146,6 +170,7 @@ function shutdown({ id, version, resourceURI, rootURI }, reason) {
   }
   sorting = null;
   Zotero.UIEnhancementTitle?.hooks.onShutdown();
+  delete Zotero.UIE;
   for (const win of Zotero.getMainWindows()) win.document.getElementById("dualtitle-styles")?.remove();
 
   Cc["@mozilla.org/intl/stringbundle;1"]

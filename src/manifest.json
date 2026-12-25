@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "UI enhancement",
-  "version": "1.1.0",
-  "description": "Dual titles and optional manual ordering of collections and items for Zotero",
+  "version": "1.5.7",
+  "description": "Collection Board, journal abbreviation matching, multi-line titles, publication and creator columns, manual sorting and BridgeFlow migration",
   "author": "SHANGKAIJIE, XiaoDuComrade and UI enhancement contributors",
   "icons": {
     "16": "content/icons/icon-16.png",
@@ -12,9 +12,10 @@
   "applications": {
     "zotero": {
       "id": "ui-enhancement@local.zotero",
-      "update_url": "https://ui-enhancement.invalid/updates.json",
+      "update_url": "https://raw.githubusercontent.com/lalamilalami/zotero-ui-enhancement/main/updates.json",
       "strict_min_version": "9.0",
       "strict_max_version": "10.0.*"
     }
-  }
+  },
+  "homepage_url": "https://github.com/lalamilalami/zotero-ui-enhancement"
 }

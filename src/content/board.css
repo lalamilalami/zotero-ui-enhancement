@@ -1,0 +1,465 @@
+.uieBoard {
+  --line: light-dark(#d9dce2, #49494c);
+  --bg: light-dark(#fff, #202022);
+  --well: light-dark(#f3f5f8, #2c2c2f);
+  --ink: light-dark(#22262e, #e7e7e9);
+  --muted: light-dark(#626b79, #b3b7bf);
+  --blue: light-dark(#135bb6, #8ec0ff);
+  color: var(--ink);
+  background: var(--bg);
+  font: menu;
+  min-width: 0;
+  isolation: isolate;
+}
+.uieBoard * {
+  box-sizing: border-box;
+}
+.uieBoard[hidden],
+.uieBoard [hidden] {
+  display: none !important;
+}
+#uie-views,
+.uieBoard .row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 4px 7px;
+}
+#uie-views {
+  border-bottom: 1px solid var(--line);
+  background: var(--well);
+}
+.uieBoard :is(button, select, input, textarea) {
+  appearance: none;
+  color: inherit;
+  font: inherit;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 5px;
+  padding: 4px 7px;
+  margin: 0;
+}
+.uieBoard button {
+  border-color: transparent;
+  background: transparent;
+  cursor: pointer;
+}
+.uieBoard:not(#uie-views) button:hover,
+.uieBoard button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--blue) 15%, var(--bg));
+  color: var(--blue);
+}
+.uieBoard button:focus-visible {
+  outline: 2px solid var(--blue);
+}
+#uie-board {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.uieBoard .space {
+  flex: 1;
+  min-width: 0;
+}
+.uieBoard .area {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  background: var(--well);
+  padding: 8px;
+}
+.uieBoard .topic {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  margin-bottom: 9px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.uieBoard .head {
+  background: color-mix(in srgb, var(--tone) 12%, var(--bg));
+  border-inline-start: 4px solid var(--tone);
+  flex-wrap: nowrap;
+}
+.uieBoard .head .space {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.uieBoard .cards {
+  overflow: auto;
+  min-height: 0;
+}
+.uieBoard .paper {
+  display: block;
+  width: 100%;
+  text-align: start;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  padding: 7px 10px;
+  overflow-wrap: anywhere;
+  cursor: grab;
+}
+.uieBoard small,
+.uieBoard .summary {
+  display: block;
+  font-size: 0.92em;
+  color: var(--muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.uieBoard .summary {
+  padding: 6px 10px;
+  max-height: 84px;
+  overflow: auto;
+}
+.uieBoard .over {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.uieBoard .before {
+  box-shadow: inset 0 3px var(--blue);
+}
+.uieBoard .canvas {
+  overflow: hidden;
+  padding: 0;
+  cursor: grab;
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.uieBoard .world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.uieBoard .canvas .topic {
+  position: absolute;
+  margin: 0;
+  cursor: default;
+}
+.uieBoard .canvas .head {
+  cursor: move;
+}
+.uieBoard .grip {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  cursor: nwse-resize;
+  padding: 0 3px;
+  background: var(--bg);
+  color: var(--muted);
+}
+.uieBoard .wire {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  color: var(--blue);
+}
+.uieBoard .edgeCaption {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: var(--bg);
+  color: var(--blue);
+  max-width: 180px;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+}
+.uieBoard .editor {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  padding: 12px;
+  overflow: auto;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.uieBoard .editor > * {
+  flex-shrink: 0;
+}
+.uieBoard textarea {
+  resize: vertical;
+  min-height: 70px;
+  white-space: pre-wrap;
+}
+.uieBoard .error {
+  color: light-dark(#ae2323, #ff9999);
+  overflow-wrap: anywhere;
+}
+#uie-board .area:not(.canvas) {
+  display: block;
+}
+#uie-board .area:not(.canvas) .topic,
+#uie-board .head,
+#uie-board .summary,
+#uie-board .paper,
+#uie-board .row {
+  flex: none;
+}
+#uie-board .area:not(.canvas) .cards {
+  display: block;
+  overflow: visible;
+  flex: none;
+}
+#uie-board .paper {
+  height: auto;
+  max-height: none;
+  white-space: normal;
+  line-height: 1.35;
+}
+#uie-board .paper small {
+  margin-top: 2px;
+}
+#uie-board .topic .head {
+  flex-wrap: nowrap;
+}
+#uie-board .topic .head button {
+  flex-shrink: 0;
+}
+#uie-board .canvas .cards {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 15px;
+}
+#uie-board .area.canvas {
+  display: block;
+}
+#uie-board .editor {
+  display: flex;
+}
+#uie-board .paper {
+  display: block !important;
+  appearance: none !important;
+  block-size: auto !important;
+  max-block-size: none !important;
+  min-block-size: min-content !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+#uie-board .paper small {
+  display: block !important;
+  white-space: normal !important;
+}
+#uie-board .edgeCaption {
+  width: max-content !important;
+  height: auto !important;
+  white-space: normal !important;
+  max-width: 160px;
+}
+
+#uie-board .edgeCaption {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-inline-size: 210px !important;
+  block-size: auto !important;
+  min-block-size: 26px !important;
+  line-height: 1.35 !important;
+}
+#uie-board .actions {
+  border-top: 1px solid var(--line);
+}
+#uie-board .editor button {
+  white-space: normal !important;
+  block-size: auto !important;
+  overflow-wrap: anywhere;
+}
+#uie-board .editor strong {
+  overflow-wrap: anywhere;
+}
+#uie-board .editor textarea {
+  block-size: 90px !important;
+  max-block-size: none !important;
+}
+#uie-board .canvas .topic {
+  overflow: visible;
+}
+#uie-board .canvas .head {
+  border-radius: 7px 7px 0 0;
+}
+#uie-board .port {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  cursor: crosshair;
+  opacity: 0;
+  pointer-events: none;
+}
+#uie-board .port::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+  background: var(--bg);
+}
+#uie-board .port.left {
+  left: 0;
+  top: 50%;
+}
+#uie-board .port.right {
+  left: 100%;
+  top: 50%;
+}
+#uie-board .port.top {
+  left: 50%;
+  top: 0;
+}
+#uie-board .port.bottom {
+  left: 50%;
+  top: 100%;
+}
+#uie-board .topic:hover .port,
+#uie-board .topic.edgeTarget .port {
+  pointer-events: auto;
+  opacity: 1;
+}
+#uie-board .port:hover::before,
+#uie-board .edgeTarget .port::before {
+  background: var(--blue);
+}
+#uie-board .edgeTarget {
+  outline: 2px solid var(--blue);
+}
+#uie-board .wire.draft {
+  z-index: 6;
+}
+#uie-board .draft path:first-child {
+  stroke-dasharray: 6 4;
+}
+#uie-board .edgeHit {
+  pointer-events: stroke;
+  cursor: text;
+}
+#uie-board .edgeCaption {
+  z-index: 2;
+}
+#uie-board .edgeEdit {
+  position: absolute;
+  z-index: 7;
+  block-size: 32px !important;
+  outline: 2px solid var(--blue);
+  text-align: center;
+  background: var(--bg);
+}
+
+#uie-views button[aria-pressed="false"]:hover {
+  background: color-mix(in srgb, var(--ink) 7%, var(--well));
+  color: var(--ink);
+}
+#zotero-items-tree[data-uie-parked] {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  isolation: isolate;
+}
+
+#uie-board .topicName {
+  cursor: text;
+}
+#uie-board .renameTopic {
+  min-width: 0;
+  cursor: text;
+  font-weight: 500;
+}
+#uie-board .edgeHit {
+  cursor: pointer;
+  stroke-width: 18;
+  vector-effect: non-scaling-stroke;
+}
+#uie-board .edgeHit.edgeHover {
+  stroke: color-mix(in srgb, var(--blue) 16%, transparent);
+}
+#uie-board .edgeHit.edgeSelected {
+  stroke: color-mix(in srgb, var(--blue) 38%, transparent);
+  stroke-width: 9;
+}
+#uie-board .edgeCaption.edgeSelected {
+  background: var(--blue);
+  color: var(--bg);
+}
+#uie-board .emptyTag {
+  opacity: 0;
+}
+#uie-board .emptyTag:is(:hover, :focus-visible, .edgeHover, .edgeSelected) {
+  opacity: 1;
+}
+#uie-board .arrowEnd {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  cursor: grab;
+  z-index: 4;
+  border-radius: 50%;
+}
+#uie-board .arrowEnd:is(.edgeHover, .edgeSelected) {
+  outline: 2px solid var(--blue);
+}
+#uie-board .connecting .arrowEnd {
+  pointer-events: none;
+}
+#uie-board .edgeEdit {
+  pointer-events: auto;
+}
+#uie-board .area:focus {
+  outline: none;
+}
+
+#uie-board .paper.withCover {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+}
+#uie-board .paperBody {
+  display: block;
+  min-width: 0;
+  flex: 1;
+}
+#uie-board .groupCover {
+  width: 84px;
+  height: 72px;
+  flex: none;
+  object-fit: contain;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: zoom-in;
+}
+#collection-tree .uie-copy-target {
+  outline: 2px solid AccentColor;
+  outline-offset: -2px;
+  background: color-mix(in srgb, AccentColor 17%, transparent) !important;
+}
+dialog.uie-cover-view {
+  color: var(--fill-primary, CanvasText);
+  background: var(--material-background, Canvas);
+  border: 1px solid var(--fill-quinary, GrayText);
+  border-radius: 12px;
+  padding: 16px;
+  width: min(80vw, 960px);
+  box-shadow: 0 14px 60px #0005;
+}
+.uie-cover-view::backdrop { background: #0008; }
+.uie-cover-view strong { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.uie-cover-view img { display:block; width:100%; height:65vh; object-fit:contain; margin:14px 0; cursor:zoom-out; }
+.uie-cover-view div { display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; }
+.uie-cover-view button { padding:5px 12px; cursor:pointer; }
+.uie-cover-view button:first-child { background:#1769cd; color:white; border:0; border-radius:6px; }

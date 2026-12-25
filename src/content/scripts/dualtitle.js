@@ -352,7 +352,8 @@
     return getFieldFromExtra(item, ["title-translation", "dual-row-translation"]);
   }
   function getRemark(item) {
-    return getFieldFromExtra(item, ["remark"]);
+    const brief=Zotero.zoterobridgeflow?.workspace?.store?.getItemRemark?.(item.id);
+    return brief || getFieldFromExtra(item, ["bridge-flow-remark", "bridgeflow-remark"])?.replace(/ ⏎ /g," · ") || getFieldFromExtra(item, ["remark"]);
   }
   function stripAppendedTranslation(title, translation) {
     if (!title || !translation) return null;
@@ -730,6 +731,7 @@
     const doc = win.document;
     const prefix = addon.data.config.prefsPrefix;
     const ref = addon.data.config.addonRef;
+    Zotero.UIE.bind(win);
     const checkboxBindings = [
       { id: `zotero-prefpane-${ref}-enableDualTitle`, key: "enableDualTitle" },
       { id: `zotero-prefpane-${ref}-autoTranslate`, key: "autoTranslate" }

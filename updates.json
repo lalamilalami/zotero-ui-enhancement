@@ -1,0 +1,19 @@
+{
+  "addons": {
+    "ui-enhancement@local.zotero": {
+      "updates": [
+        {
+          "version": "1.5.7",
+          "update_link": "https://raw.githubusercontent.com/lalamilalami/zotero-ui-enhancement/main/UI-enhancement-1.5.7.xpi",
+          "update_hash": "sha256:679f9d0835c54ba139b595b017a11d8e91f29650204266e781951127205434f8",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "9.0",
+              "strict_max_version": "10.0.*"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

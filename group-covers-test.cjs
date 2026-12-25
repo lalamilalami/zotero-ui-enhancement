@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict');
+global.Zotero = { UIE: {} };
+require('./src/content/scripts/group-covers.js');
+const { variants, validCover } = Zotero.UIE.groupCoverModel;
+assert.deepEqual(variants('toc','abc123'), ['_pick_abc123','_toc','_toc_only','_figure','']);
+assert.deepEqual(variants('figure','../bad'), ['_figure','']);
+assert.deepEqual(variants('page'), ['']);
+assert.deepEqual(variants('tocOnly'), ['_toc_only','']);
+const cache = {version:2,revision:'pdf',stamp:'[100,1024]',url:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ=='};
+assert(validCover(cache,cache.stamp));
+assert(!validCover(cache,'[101,1024]'));
+assert(!validCover({...cache,version:1},cache.stamp));
+assert(!validCover({...cache,url:'https://example.com'},cache.stamp));
+assert(!validCover({...cache,url:'data:image/jpeg;base64,'+'a'.repeat(4194304)},cache.stamp));
+console.log('PASS cover choice, mode order, stale PDF, invalid source and size guards');

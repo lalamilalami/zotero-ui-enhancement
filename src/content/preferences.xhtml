@@ -31,13 +31,47 @@
   onload="Zotero.UIEnhancementTitle.hooks.onPrefsEvent('load', { window });"
 >
 
+<html:style>
+#uie-panel { --line: color-mix(in srgb, currentColor 15%, transparent); --blue: light-dark(#1360c5,#72aaff); --tint: color-mix(in srgb,var(--blue) 7%,transparent); font-size: 14px; margin: 0 2px 18px; min-width: 0; }
+#uie-panel * {box-sizing:border-box}
+#uie-panel .uie-bar, #uie-panel .uie-row {display:flex;align-items:center;gap:10px;justify-content:space-between}
+#uie-panel .uie-bar {padding:4px 0 14px}
+#uie-panel .uie-version {font-size:12px;color:var(--blue);background:var(--tint);border-radius:16px;padding:4px 10px;}
+#uie-panel .uie-frame {border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#uie-panel .uie-tabs {display:flex;min-height:44px;align-items:stretch;padding:0 12px;gap:8px;background:color-mix(in srgb,currentColor 4%,transparent);border-bottom:1px solid var(--line)}
+#uie-panel .uie-tabs button {appearance:none!important;box-sizing:border-box!important;height:44px!important;max-height:none!important;min-height:44px!important;line-height:20px!important;margin:0!important;background:none;border:0;border-radius:0;border-bottom:3px solid transparent;color:inherit;font:inherit;font-weight:550;padding:8px 12px 6px!important;cursor:pointer}
+#uie-panel .uie-tabs button[aria-selected="true"] {color:var(--blue);border-bottom-color:var(--blue)}
+#uie-panel .uie-content {padding:15px}
+#uie-panel .uie-content[hidden] {display:none!important}
+#uie-panel .uie-callout {display:flex;gap:12px;align-items:center;background:var(--tint);border-radius:11px;border:1px solid color-mix(in srgb,var(--blue) 23%,transparent);padding:14px;margin-bottom:13px}
+#uie-panel .uie-icon {border-radius:50%;flex:none;text-align:center;width:38px;line-height:38px;font-size:21px;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}
+#uie-panel .uie-help {font-size:12px;line-height:1.55;color:color-mix(in srgb,currentColor 72%,transparent);margin:5px 0;white-space:normal;overflow-wrap:anywhere}
+#uie-panel .uie-section {display:block;padding:10px 2px}
+#uie-panel .uie-section + .uie-section {border-top:1px solid var(--line)}
+#uie-panel .uie-control {display:flex;gap:8px;align-items:center;margin:7px 0;min-width:0}
+#uie-panel .uie-control span {min-width:85px}
+#uie-panel .uie-control input[type=text], #uie-panel select {min-width:0;flex:1;color:inherit;background:color-mix(in srgb, currentColor 5%,transparent);border:1px solid var(--line);border-radius:6px;padding:6px;font:inherit;}
+#uie-panel option {color:CanvasText;background:Canvas}
+#uie-panel .uie-action {appearance:none;height:30px!important;min-height:30px;max-height:none!important;line-height:18px;padding:3px 10px!important;font:inherit;cursor:pointer;color:var(--blue);border:1px solid var(--line);border-radius:7px;background:var(--tint);padding:6px 10px}
+#uie-panel .uie-action:disabled {opacity:.5}
+#uie-panel .uie-control select {appearance:none!important;padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) center,calc(100% - 10px) center;background-size:5px 5px;background-repeat:no-repeat}
+#uie-panel .uie-log:not(:empty) {padding:10px;border-radius:7px;background:var(--tint);margin:8px 0}
+#uie-panel .uie-log {white-space:pre-wrap;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+#uie-panel groupbox {margin:0 0 10px;padding:0 0 8px}
+#uie-panel .pref-label {width:150px;min-width:150px}
+#uie-panel .uie-tabs button:hover,#uie-panel .uie-action:hover {background:var(--tint);filter:brightness(1.16)}
+</html:style>
+<vbox id="uie-panel">
+<html:div class="uie-bar"><html:strong id="uie-caption" style="font-size:17px">UI enhancement</html:strong><html:span class="uie-version">v1.5.7</html:span></html:div>
+<vbox class="uie-frame">
+<html:div id="uie-tabs" class="uie-tabs" role="tablist"/>
+<vbox id="uie-columns" class="uie-content"><html:div id="uie-col-body"/></vbox>
+<vbox id="uie-display" class="uie-content" hidden="true"><html:div id="uie-display-body"/>
   <!-- ============ 通用 ============ -->
   <groupbox>
     <label><html:h2 data-l10n-id="dualtitle-pref-section-basic"></html:h2></label>
 
-    <checkbox id="zotero-prefpane-dualtitle-enableManualSorting"
-      preference="extensions.zotero.dualtitle.enableManualSorting"
-      data-l10n-id="dualtitle-pref-enable-manual-sorting" />
+
 
     <!-- 启用双行标题显示 -->
     <checkbox
@@ -217,11 +251,15 @@
     </hbox>
   </groupbox>
 
-  <!-- ============ 其他 ============ -->
-  <groupbox>
-    <html:label
-      data-l10n-id="dualtitle-pref-help"
-      data-l10n-args='{"time": "2026-12-19","name": "UI enhancement","version":"1.1.0"}'
-    ></html:label>
-  </groupbox>
+
+</vbox>
+<vbox id="uie-functions" class="uie-content" hidden="true">
+<html:div id="uie-functions-body"/>
+<checkbox id="zotero-prefpane-dualtitle-enableManualSorting"
+      preference="extensions.zotero.dualtitle.enableManualSorting"
+      data-l10n-id="dualtitle-pref-enable-manual-sorting" />
+<html:div id="uie-migrate"/>
+</vbox>
+</vbox>
+</vbox>
 </vbox>

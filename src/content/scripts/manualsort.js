@@ -91,13 +91,14 @@
         (id) => typeof id === "number" && Number.isInteger(id) && id > 0
       );
     }
-    async save(collectionID, orderedItemIDs) {
+    async save(collectionID, orderedItemIDs, validate) {
       requirePositiveInteger(collectionID, "collectionID");
       const unique = [...new Set(orderedItemIDs)];
       if (unique.length !== orderedItemIDs.length || unique.some((itemID) => !Number.isInteger(itemID) || itemID <= 0)) {
         throw new Error("orderedItemIDs must contain unique positive integers");
       }
       await this.db.executeTransaction(async () => {
+        if (validate) await validate(await this.load(collectionID));
         for (let orderIndex = 0; orderIndex < unique.length; orderIndex += 1) {
           await this.db.queryAsync(
             "UPDATE collectionItems SET orderIndex=? WHERE collectionID=? AND itemID=?",
@@ -421,7 +422,19 @@
     applyOrderToParent(rows, parentIndex) {
       const scope = this.parentScope(rows[parentIndex]);
       if (!scope) return false;
-      const stored = this.store.load(scope.libraryID, scope.parentKey);
+      const mode=this.zotero.UIE?.get("sort")||"off";
+      let stored;
+      if(mode==="off")stored=this.store.load(scope.libraryID, scope.parentKey);
+      else {
+        const entries=directCollectionSubtrees(rows,parentIndex).map(g=>g.rows[0].ref);
+        const count=c=>{try{return c.getChildItems(true,false).length}catch{return 0}};
+        const byName=(a,b)=>String(a.name).localeCompare(String(b.name),undefined,{numeric:true,sensitivity:"base"});
+        const counts=new Map();
+        if(mode==="few"||mode==="many")for(const c of entries)counts.set(c.key,count(c));
+        stored=entries.sort((a,b)=>counts.size?
+         ((counts.get(a.key)-counts.get(b.key))*(mode==="few"?1:-1)||byName(a,b)):
+         byName(a,b)*(mode==="za"?-1:1)).map(c=>c.key);
+      }
       if (!stored.length) return false;
       const reordered = reorderDirectCollectionSubtrees(rows, parentIndex, stored);
       if (reordered.every((row, index) => row === rows[index])) return false;
@@ -441,6 +454,7 @@
       return null;
     }
     canDragCollection(tree, row) {
+      if ((this.zotero.UIE?.get("sort")||"off")!=="off") return false;
       return !!row?.isCollection?.() && row.editable !== false && Number.isInteger(row.ref?.id) && typeof row.ref?.key === "string" && Number.isInteger(row.ref?.libraryID) && (typeof tree._isFilterEmpty !== "function" || tree._isFilterEmpty());
     }
     manualDropTarget(patch, event, index) {
